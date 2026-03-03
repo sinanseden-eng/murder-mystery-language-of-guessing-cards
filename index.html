@@ -56,7 +56,7 @@
     <!-- Screen UI (Hidden on Print) -->
     <div class="print-hide text-center py-6 bg-slate-900 text-white shadow-md mb-8 px-4">
         <h1 class="text-3xl font-bold mb-2 header-font">Murder at Blackwood Academy: Printable Cards</h1>
-        <p class="text-slate-300 mb-6 max-w-2xl mx-auto font-sans text-sm">Print these on A4 paper and cut them in half. The layouts have been tightened to prevent any text from overflowing the boxes!</p>
+        <p class="text-slate-300 mb-6 max-w-2xl mx-auto font-sans text-sm">Print these on A4 paper and cut them in half. Added "Critical Rules" to prevent students from giving away answers too easily!</p>
         <button onclick="window.print()" class="bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-8 rounded shadow-lg transition-transform transform hover:-translate-y-1 font-sans tracking-widest uppercase">
             🖨️ Print Dossiers
         </button>
@@ -77,6 +77,7 @@
                 suspicious: "You told the police the shutdown was 'probably a glitch.'",
                 secret: "Only YOU know the system password. Someone stole it.",
                 target: "Find out who was near your office or who saw the password.",
+                warning: "Do NOT guess who stole the password. Say you have no idea who saw it.",
                 questions: [
                     "You <strong>must have</strong> seen someone near the computer lab.",
                     "Why did you hate the Headmaster? You <strong>might have</strong> planned this."
@@ -94,6 +95,7 @@
                 suspicious: "You screamed, 'He destroyed my dreams!' earlier today.",
                 secret: "The victim recently cut ALL funding for your play.",
                 target: "Find out who was near Trophy Hall at 6:10 pm.",
+                warning: "Do NOT say you saw anyone. You ONLY heard a noise.",
                 questions: [
                     "I heard a thud. You <strong>must have</strong> been near the hall!",
                     "You <strong>could have</strong> stopped him if you were there."
@@ -111,6 +113,7 @@
                 suspicious: "You didn’t record the injured person's name in the log.",
                 secret: "The hand injury looked very fresh, like it happened in a fight.",
                 target: "Find the person with the hand injury. Look at everyone's hands.",
+                warning: "Do NOT reveal who had the hand injury! Pretend you didn't see their face clearly.",
                 questions: [
                     "Your hand is hurt. You <strong>must have</strong> been in a struggle!",
                     "You <strong>could have</strong> gotten that cut from the weapon."
@@ -128,6 +131,7 @@
                 suspicious: "You were extremely angry today.",
                 secret: "The victim suspended you last week, ruining your finals.",
                 target: "Find out who was messing with the lights or power.",
+                warning: "Do NOT admit you left the gym. Stick strictly to your alibi.",
                 questions: [
                     "The lights flickered. Someone <strong>must have</strong> cut the power.",
                     "You <strong>might have</strong> used a heavy object from the gym."
@@ -145,6 +149,7 @@
                 suspicious: "You arrived at the crime scene before anyone else.",
                 secret: "You interviewed the victim yesterday and he threatened you.",
                 target: "Interview EVERYONE. Ask for their exact alibis.",
+                warning: "Do NOT say you knew he was dead. Say you just ran towards the noise.",
                 questions: [
                     "Your story doesn't make sense. You <strong>must have</strong> lied.",
                     "The killer <strong>might have</strong> left a clue. Did you see anything?"
@@ -162,6 +167,7 @@
                 suspicious: "The murder weapon has dark paint on it.",
                 secret: "There is dark paint all over your sleeve.",
                 target: "Find out who ran past your studio at 6:15.",
+                warning: "Do NOT mention the paint color on the weapon. Wait for someone else to say it.",
                 questions: [
                     "You were running. You <strong>must have</strong> been fleeing the scene!",
                     "Whoever did it <strong>could have</strong> bumped into my paint."
@@ -179,6 +185,7 @@
                 suspicious: "One of your keys is missing.",
                 secret: "You have a master key that opens EVERY room.",
                 target: "Find the person with wet shoes. Find out who stole your key.",
+                warning: "Do NOT guess who took the key. Just say it went missing from your cart.",
                 questions: [
                     "Your shoes are wet. You <strong>must have</strong> slipped in the hall!",
                     "You <strong>could have</strong> stolen my master key!"
@@ -196,6 +203,7 @@
                 suspicious: "You know martial arts and how to defend yourself.",
                 secret: "You lost a major college scholarship because of him.",
                 target: "Use logic to find holes in people's alibis.",
+                warning: "Do NOT admit to any physical fight. You only argued with words.",
                 questions: [
                     "Your timeline is wrong. You <strong>can't have</strong> been there.",
                     "You hated him too. You <strong>might have</strong> done it."
@@ -213,6 +221,7 @@
                 suspicious: "The corridor floor was wet, and your shoes are wet.",
                 secret: "You were actually walking near Trophy Hall at 6:00.",
                 target: "Find out who was running at 6:15 to clear your name.",
+                warning: "Do NOT admit you were near Trophy Hall unless someone forces you to!",
                 questions: [
                     "I heard running. You <strong>must have</strong> been escaping!",
                     "Someone <strong>might have</strong> dropped water in the hall."
@@ -230,6 +239,7 @@
                 suspicious: "You refuse to say who the victim was arguing with.",
                 secret: "The argument was about school money/budgets.",
                 target: "Find out who handles the school budget or lost funding.",
+                warning: "Do NOT say who the Headmaster was arguing with. Refuse to answer!",
                 questions: [
                     "You lost funding. You <strong>must have</strong> been the one arguing!",
                     "The argument <strong>could have</strong> escalated into violence."
@@ -247,6 +257,7 @@
                 suspicious: "You left the lab briefly at 6:10 pm.",
                 secret: "A heavy metal trophy is missing from your lab.",
                 target: "Find out who took the metal trophy from your lab.",
+                warning: "Do NOT mention the missing trophy until someone asks about a heavy weapon.",
                 questions: [
                     "You were near the lab. You <strong>could have</strong> taken the trophy!",
                     "The killer <strong>must have</strong> been strong to swing that."
@@ -264,6 +275,7 @@
                 suspicious: "You had access to all master keys and IT passwords.",
                 secret: "You did it! You turned off cameras, used the metal trophy, slipped on the wet floor, and got a paper cut. LIE TO EVERYONE.",
                 target: "BLAME EVERYONE ELSE. Point fingers to create confusion.",
+                warning: "Do NOT mention your hand injury or wet shoes unless specifically accused!",
                 questions: [
                     "The Janitor <strong>must have</strong> left the door open!",
                     "The Drama Teacher <strong>could have</strong> done it out of anger."
@@ -292,7 +304,6 @@
 
         function createCardHTML(s) {
             const div = document.createElement('div');
-            // Changed padding from p-4 md:p-5 to p-3 md:p-4 to save space
             div.className = 'card p-3 md:p-4 flex flex-col rounded-xl shadow-sm border-2 border-black bg-white';
             
             div.innerHTML = `
@@ -332,13 +343,17 @@
                     </div>
                     
                     <div class="flex flex-col h-full">
-                        <div class="bg-slate-800 text-white p-2 rounded-t-lg border-b border-slate-600">
+                        <div class="bg-slate-800 text-white p-1.5 rounded-t-lg border-b border-slate-600">
                             <p class="font-bold text-red-400 uppercase text-[10px] flex items-center gap-1"><span>⚠️</span> Top Secret (Do NOT show!)</p>
-                            <p class="text-[11px] mt-1 leading-snug">${s.secret}</p>
+                            <p class="text-[11px] mt-0.5 leading-snug">${s.secret}</p>
                         </div>
-                        <div class="bg-slate-100 p-2 rounded-b-lg border border-slate-300 flex-grow">
+                        <div class="bg-slate-100 p-1.5 border-x border-slate-300">
                             <p class="font-bold text-indigo-600 uppercase text-[10px] mb-0.5">Your Objective:</p>
                             <p class="text-[11px] font-bold leading-snug">${s.target}</p>
+                        </div>
+                        <div class="bg-red-50 p-1.5 rounded-b-lg border border-red-200 flex-grow">
+                            <p class="font-bold text-red-700 uppercase text-[9px] mb-0.5">🚫 CRITICAL RULE (Do NOT say):</p>
+                            <p class="text-[10px] font-bold leading-snug text-red-900">${s.warning}</p>
                         </div>
                     </div>
                 </div>
